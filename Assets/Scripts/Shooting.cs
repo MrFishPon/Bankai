@@ -28,11 +28,18 @@ public class Shooting : MonoBehaviour
 
     void Start()
     {
+      
+
+        foreach(var gun in gunsConfigs)
+        {
+            if (gun != null) return;
+
+            gun.curentAmmo = gun.maxAmmo;
+
+            gun.fullAmmo = gun.maxFullAmmo;
+        }
 
         curentGun = gunsConfigs[0];
-
-        curentGun.curentAmmo = curentGun.maxAmmo;
-
         mainCamera = Camera.main;
         UpdateUI();
     }
@@ -46,8 +53,7 @@ public class Shooting : MonoBehaviour
                 {
                     RayShoot();
                     curentGun.curentAmmo--;
-                    cameraController.Recoil(1 , 1 );
-                    Debug.Log("wasd");
+                    //cameraController.Recoil(1 , 1 );
                     UpdateUI();
                     if (curentGun.canPressed)
                     {
@@ -143,7 +149,7 @@ public class Shooting : MonoBehaviour
 
     void UpdateUI()
     {
-        shopText.text = "Shop: " + curentGun.curentAmmo;
+        shopText.text = curentGun.curentAmmo.ToString() + "/" + curentGun.maxAmmo + " " + curentGun.fullAmmo;
     }
 
     private void RayShoot()
