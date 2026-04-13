@@ -28,18 +28,20 @@ public class Shooting : MonoBehaviour
 
     void Start()
     {
-      
+        
 
-        foreach(var gun in gunsConfigs)
+        curentGun = gunsConfigs[0];
+
+        foreach (var gun in gunsConfigs)
         {
-            if (gun != null) return;
+            if (gun == null) continue;
 
             gun.curentAmmo = gun.maxAmmo;
 
             gun.fullAmmo = gun.maxFullAmmo;
         }
 
-        curentGun = gunsConfigs[0];
+        
         mainCamera = Camera.main;
         UpdateUI();
     }
@@ -149,7 +151,14 @@ public class Shooting : MonoBehaviour
 
     void UpdateUI()
     {
-        shopText.text = curentGun.curentAmmo.ToString() + "/" + curentGun.maxAmmo + " " + curentGun.fullAmmo;
+        Debug.Log("StartRenderUI");
+        Debug.Log(curentGun.curentAmmo.ToString());
+        Debug.Log(curentGun.maxAmmo.ToString());
+        Debug.Log(curentGun.fullAmmo.ToString());
+
+        shopText.text = curentGun.curentAmmo.ToString() + "/" + curentGun.maxAmmo.ToString() + " " + curentGun.fullAmmo.ToString();
+
+        Debug.Log("ENDRenderUI");
     }
 
     private void RayShoot()
